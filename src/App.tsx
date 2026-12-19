@@ -6,7 +6,7 @@ import Layout from './components/Layout'
 
 function App() {
   // Simple mock auth — in real app use Clerk / NextAuth / Supabase
-  const isLoggedIn = localStorage.getItem('mf_logged_in') === 'true'
+  const isLoggedIn = localStorage.getItem('bf_logged_in') === 'true'
 
   return (
     <Routes>
