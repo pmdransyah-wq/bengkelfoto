@@ -2,27 +2,32 @@ import { Routes, Route, Navigate } from 'react-router-dom'
 import Login from './pages/Login'
 import Dashboard from './pages/Dashboard'
 import FeaturePage from './pages/FeaturePage'
+import HistoryPage from './pages/HistoryPage'
 import Layout from './components/Layout'
+import { isLoggedIn } from './lib/auth'
+
+function PrivateRoute({ children }: { children: React.ReactNode }) {
+  return isLoggedIn() ? <>{children}</> : <Navigate to="/login" replace />
+}
 
 function App() {
-  // Simple mock auth — in real app use Clerk / NextAuth / Supabase
-  const isLoggedIn = localStorage.getItem('mf_logged_in') === 'true'
-
   return (
     <Routes>
-      <Route path="/login" element={<Login />} />
+      <Route
+        path="/login"
+        element={isLoggedIn() ? <Navigate to="/" replace /> : <Login />}
+      />
       <Route
         path="/"
         element={
-          isLoggedIn ? (
+          <PrivateRoute>
             <Layout />
-          ) : (
-            <Navigate to="/login" replace />
-          )
+          </PrivateRoute>
         }
       >
         <Route index element={<Dashboard />} />
         <Route path="feature/:slug" element={<FeaturePage />} />
+        <Route path="history" element={<HistoryPage />} />
       </Route>
       <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>

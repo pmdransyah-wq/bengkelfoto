@@ -1,125 +1,42 @@
-# Mantra Foto — Prototype
+# BengkelFoto v1.0
 
-Prototype frontend aplikasi AI Photo Studio mirip [Mantra Foto](https://mantrafoto.com).
+Studio foto pribadi di browser. Login dengan **kode akses** (tanpa Google).
 
-Dibuat dengan **Vite + React + TypeScript + Tailwind CSS**.  
-Siap di-deploy ke **Cloudflare Pages**.
+## Kode akses
 
-## Fitur Prototype
+Edit `src/config.ts`:
 
-- Halaman Login (mock Google + email)
-- Dashboard dengan 14 fitur AI (kategori + search)
-- Halaman detail fitur (upload → processing → result)
-- Responsive (HP & desktop)
-- Design system warna oranye (brand)
+```ts
+export const ACCESS_CODES = ['BENGKEL2024', 'FOTO123']
+```
 
-> **Catatan:** Semua proses AI masih simulasi. Belum terhubung ke API AI sungguhan.
+Default: `BENGKEL2024` atau `FOTO123`
 
----
-
-## Cara Jalankan Lokal
+## Lokal
 
 ```bash
-# 1. Install dependencies
 npm install
-
-# 2. Jalankan development server
 npm run dev
-
-# 3. Buka http://localhost:5173
 ```
 
-Klik **Lanjutkan dengan Google** atau **Lanjutkan** untuk masuk (mock login).
+## Cloudflare Pages
 
----
+| Setting | Nilai |
+|---------|-------|
+| Framework | Vite |
+| Build command | `npm run build` |
+| Output directory | `dist` |
+| **Deploy command** | **(kosongkan)** |
 
-## Deploy ke Cloudflare Pages (via GitHub)
+## Fitur
 
-### 1. Push ke GitHub
+- Login kode (sesi 30 hari)
+- 14 fitur: studio, edit, produk, desain, konten, video
+- Upload → style/rasio/prompt → generate → download
+- Riwayat di perangkat (localStorage)
+- Proses gambar di browser (tanpa API eksternal)
 
-```bash
-git init
-git add .
-git commit -m "Initial prototype Mantra Foto"
-git branch -M main
-git remote add origin https://github.com/USERNAME/mantra-foto-prototype.git
-git push -u origin main
-```
+## Ganti kode akses setelah deploy
 
-### 2. Deploy di Cloudflare Pages
-
-1. Buka [Cloudflare Dashboard](https://dash.cloudflare.com) → **Workers & Pages** → **Create** → **Pages**
-2. Pilih **Connect to Git** → hubungkan repo GitHub kamu
-3. Build settings:
-   - **Framework preset:** Vite
-   - **Build command:** `npm run build`
-   - **Build output directory:** `dist`
-   - **Root directory:** `/` (biarkan default)
-4. Klik **Save and Deploy**
-
-Selesai. Setiap push ke `main` akan otomatis deploy ulang.
-
-### 3. Custom Domain (opsional)
-
-Di halaman project Cloudflare Pages → **Custom domains** → tambahkan domain kamu.
-
----
-
-## Struktur Folder
-
-```
-mantra-foto-prototype/
-├── public/
-│   └── favicon.svg
-├── src/
-│   ├── components/
-│   │   ├── FeatureCard.tsx
-│   │   └── Layout.tsx
-│   ├── data/
-│   │   └── features.ts          # Daftar 14 fitur
-│   ├── pages/
-│   │   ├── Dashboard.tsx
-│   │   ├── FeaturePage.tsx
-│   │   └── Login.tsx
-│   ├── App.tsx
-│   ├── index.css
-│   └── main.tsx
-├── index.html
-├── package.json
-├── tailwind.config.js
-├── tsconfig.json
-└── vite.config.ts
-```
-
----
-
-## Langkah Selanjutnya (Production)
-
-| Fitur | Saran Tools |
-|-------|-------------|
-| Auth (Google + Email) | [Clerk](https://clerk.com) atau [Supabase Auth](https://supabase.com) |
-| Payment QRIS | Midtrans / Xendit |
-| AI Image Generation | [Replicate](https://replicate.com), [Fal.ai](https://fal.ai), Flux |
-| Hapus Background | [remove.bg API](https://www.remove.bg) atau model open-source |
-| Storage foto | Cloudflare R2 |
-| Backend / API | Cloudflare Workers |
-| Database user | Cloudflare D1 atau Supabase |
-
-Contoh arsitektur target:
-
-```
-User → Cloudflare Pages (Frontend)
-         ↓
-      Cloudflare Workers (API)
-         ↓
-   ┌─────┴─────┬────────────┐
-   │           │            │
-Replicate   R2 Storage   D1 / Supabase
-(AI)        (foto)       (user + order)
-```
-
----
-
-## License
-
-Prototype ini bebas dipakai untuk belajar & proyek pribadi.
+1. Ubah `ACCESS_CODES` di `src/config.ts`
+2. Commit & push → Cloudflare rebuild otomatis
