@@ -1,6 +1,6 @@
-# BengkelFoto — Prototype
+# Mantra Foto — Prototype
 
-Prototype frontend aplikasi AI Photo Studio.
+Prototype frontend aplikasi AI Photo Studio mirip [Mantra Foto](https://mantrafoto.com).
 
 Dibuat dengan **Vite + React + TypeScript + Tailwind CSS**.  
 Siap di-deploy ke **Cloudflare Pages**.
@@ -11,6 +11,7 @@ Siap di-deploy ke **Cloudflare Pages**.
 - Dashboard dengan 14 fitur AI (kategori + search)
 - Halaman detail fitur (upload → processing → result)
 - Responsive (HP & desktop)
+- Design system warna oranye (brand)
 
 > **Catatan:** Semua proses AI masih simulasi. Belum terhubung ke API AI sungguhan.
 
@@ -19,40 +20,70 @@ Siap di-deploy ke **Cloudflare Pages**.
 ## Cara Jalankan Lokal
 
 ```bash
+# 1. Install dependencies
 npm install
+
+# 2. Jalankan development server
 npm run dev
+
+# 3. Buka http://localhost:5173
 ```
 
-Buka http://localhost:5173  
 Klik **Lanjutkan dengan Google** atau **Lanjutkan** untuk masuk (mock login).
 
 ---
 
 ## Deploy ke Cloudflare Pages (via GitHub)
 
-### Build settings Cloudflare Pages
+### 1. Push ke GitHub
 
-- **Framework preset:** Vite
-- **Build command:** `npm run build`
-- **Build output directory:** `dist`
+```bash
+git init
+git add .
+git commit -m "Initial prototype Mantra Foto"
+git branch -M main
+git remote add origin https://github.com/USERNAME/mantra-foto-prototype.git
+git push -u origin main
+```
 
-Setiap push ke `main` akan otomatis deploy ulang.
+### 2. Deploy di Cloudflare Pages
+
+1. Buka [Cloudflare Dashboard](https://dash.cloudflare.com) → **Workers & Pages** → **Create** → **Pages**
+2. Pilih **Connect to Git** → hubungkan repo GitHub kamu
+3. Build settings:
+   - **Framework preset:** Vite
+   - **Build command:** `npm run build`
+   - **Build output directory:** `dist`
+   - **Root directory:** `/` (biarkan default)
+4. Klik **Save and Deploy**
+
+Selesai. Setiap push ke `main` akan otomatis deploy ulang.
+
+### 3. Custom Domain (opsional)
+
+Di halaman project Cloudflare Pages → **Custom domains** → tambahkan domain kamu.
 
 ---
 
 ## Struktur Folder
 
 ```
-bengkelfoto/
-├── public/favicon.svg
+mantra-foto-prototype/
+├── public/
+│   └── favicon.svg
 ├── src/
-│   ├── components/ (Layout, FeatureCard)
-│   ├── data/features.ts
-│   ├── pages/ (Login, Dashboard, FeaturePage)
+│   ├── components/
+│   │   ├── FeatureCard.tsx
+│   │   └── Layout.tsx
+│   ├── data/
+│   │   └── features.ts          # Daftar 14 fitur
+│   ├── pages/
+│   │   ├── Dashboard.tsx
+│   │   ├── FeaturePage.tsx
+│   │   └── Login.tsx
 │   ├── App.tsx
 │   ├── index.css
-│   ├── main.tsx
-│   └── vite-env.d.ts
+│   └── main.tsx
 ├── index.html
 ├── package.json
 ├── tailwind.config.js
@@ -66,12 +97,26 @@ bengkelfoto/
 
 | Fitur | Saran Tools |
 |-------|-------------|
-| Auth | Clerk / Supabase Auth |
+| Auth (Google + Email) | [Clerk](https://clerk.com) atau [Supabase Auth](https://supabase.com) |
 | Payment QRIS | Midtrans / Xendit |
-| AI Generation | Replicate / Fal.ai |
-| Storage | Cloudflare R2 |
-| Backend | Cloudflare Workers |
-| Database | Cloudflare D1 / Supabase |
+| AI Image Generation | [Replicate](https://replicate.com), [Fal.ai](https://fal.ai), Flux |
+| Hapus Background | [remove.bg API](https://www.remove.bg) atau model open-source |
+| Storage foto | Cloudflare R2 |
+| Backend / API | Cloudflare Workers |
+| Database user | Cloudflare D1 atau Supabase |
+
+Contoh arsitektur target:
+
+```
+User → Cloudflare Pages (Frontend)
+         ↓
+      Cloudflare Workers (API)
+         ↓
+   ┌─────┴─────┬────────────┐
+   │           │            │
+Replicate   R2 Storage   D1 / Supabase
+(AI)        (foto)       (user + order)
+```
 
 ---
 

@@ -7,19 +7,20 @@ export default function Layout() {
   const [mobileOpen, setMobileOpen] = useState(false)
 
   const handleLogout = () => {
-    localStorage.removeItem('bf_logged_in')
+    localStorage.removeItem('mf_logged_in')
     navigate('/login')
   }
 
   return (
     <div className="min-h-screen bg-gray-50">
+      {/* Top Navbar */}
       <header className="sticky top-0 z-40 border-b border-gray-100 bg-white/90 backdrop-blur">
         <div className="mx-auto flex h-14 max-w-6xl items-center justify-between px-4 sm:px-6">
           <Link to="/" className="flex items-center gap-2 font-semibold text-gray-900">
             <div className="flex h-8 w-8 items-center justify-center rounded-full bg-brand-500 text-white">
               <Camera className="h-4 w-4" />
             </div>
-            <span>BengkelFoto</span>
+            <span>Mantra Foto</span>
             <span className="ml-1 rounded-full bg-brand-100 px-2 py-0.5 text-xs font-medium text-brand-700">
               Prototype
             </span>
@@ -41,6 +42,7 @@ export default function Layout() {
           </button>
         </div>
 
+        {/* Mobile menu */}
         {mobileOpen && (
           <div className="border-t border-gray-100 bg-white px-4 py-3 sm:hidden">
             <button onClick={handleLogout} className="btn-secondary w-full">
@@ -56,7 +58,7 @@ export default function Layout() {
       </main>
 
       <footer className="border-t border-gray-100 py-6 text-center text-xs text-gray-400">
-        Prototype BengkelFoto · Siap di-deploy ke Cloudflare Pages
+        Prototype Mantra Foto · Siap di-deploy ke Cloudflare Pages
       </footer>
     </div>
   )
